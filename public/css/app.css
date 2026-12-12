@@ -1,4 +1,8 @@
-* { box-sizing: border-box; }
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
     margin: 0;
@@ -6,6 +10,7 @@ body {
     display: flex;
     flex-direction: column;
 }
+
 .navbar {
     background: #1f2937;
     padding: 14px 24px;
@@ -13,27 +18,178 @@ body {
     justify-content: space-between;
     align-items: center;
 }
-.navbar a { color: #ffffff; text-decoration: none; margin-left: 20px; }
-.navbar .brand { font-weight: bold; font-size: 18px; margin-left: 0; }
-.navbar a.active { border-bottom: 2px solid #ffffff; }
-.container { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 24px; }
-.footer { background: #f3f4f6; color: #555555; text-align: center; padding: 16px; font-size: 14px; }
-.btn {
-    background: #2563eb; color: #ffffff; border: 0; border-radius: 4px;
-    padding: 8px 14px; text-decoration: none; cursor: pointer; font-size: 14px;
+
+.navbar a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 20px;
 }
-.alert { padding: 10px 14px; margin-bottom: 16px; border-radius: 4px; }
-.alert-success { background: #e6f4ea; color: #137333; }
-table { border-collapse: collapse; width: 100%; margin-top: 16px; }
-th, td { border: 1px solid #cccccc; padding: 8px; text-align: left; }
-.form-group { margin-bottom: 16px; }
-.form-group label { display: block; margin-bottom: 4px; }
+
+.navbar .brand {
+    font-weight: bold;
+    font-size: 18px;
+    margin-left: 0;
+}
+
+.navbar a.active {
+    border-bottom: 2px solid #ffffff;
+}
+
+.container {
+    flex: 1;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+/* Page heading */
+h1 {
+    margin: 0 0 20px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    background: #2563eb;
+    color: #ffffff;
+    border: 0;
+    border-radius: 4px;
+    padding: 8px 14px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+/* Search and form fields */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+}
+
 .form-group input[type="text"],
 .form-group input[type="email"],
 .form-group input[type="date"],
 .form-group input[type="number"],
+.form-group input[type="search"],
 .form-group select,
-.form-group textarea { width: 100%; max-width: 400px; padding: 6px; }
-.form-group.checkbox label { display: inline; }
-.error { color: #c5221f; font-size: 14px; margin: 4px 0 0; }
-.inline-form { display: inline; }
+.form-group textarea {
+    width: 100%;
+    max-width: 400px;
+    padding: 8px;
+    font-family: inherit;
+}
+
+.form-group.checkbox label {
+    display: inline;
+}
+
+/* Tables */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 16px;
+}
+
+th,
+td {
+    border: 1px solid #cccccc;
+    padding: 10px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    font-weight: bold;
+}
+
+/* Alerts */
+.alert {
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    border-radius: 4px;
+}
+
+.alert-success {
+    background: #e6f4ea;
+    color: #137333;
+}
+
+.error {
+    color: #c5221f;
+    font-size: 14px;
+    margin: 4px 0 0;
+}
+
+.inline-form {
+    display: inline;
+}
+
+/* Footer */
+.footer {
+    background: #f3f4f6;
+    color: #555555;
+    text-align: center;
+    padding: 16px;
+    font-size: 14px;
+}
+
+/* Small screens */
+@media (max-width: 600px) {
+    .container {
+        padding: 16px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th,
+    td {
+        padding: 7px;
+    }
+}
+.student-table {
+    width: 100%;
+    table-layout: auto;
+}
+
+.student-table th,
+.student-table td {
+    padding: 10px 12px;
+    vertical-align: middle;
+}
+
+.student-table th:last-child,
+.student-table td:last-child {
+    min-width: 170px;
+    white-space: nowrap;
+}
+
+.student-table td:nth-child(1) {
+    min-width: 120px;
+}
+
+.student-table td:nth-child(2) {
+    min-width: 200px;
+}
+
+.student-table td:nth-child(3) {
+    min-width: 130px;
+}
+
+.student-table td:nth-child(4) {
+    min-width: 160px;
+}
+.form-group input[type="search"] {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    padding: 8px 10px;
+    margin-top: 4px;
+}

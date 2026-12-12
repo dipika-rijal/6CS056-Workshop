@@ -15,8 +15,8 @@ return new class extends Migration
         $table->id();
         $table->string('name');
         $table->text('description')->nullable();
-        $table->unsignedInteger('duration');            // weeks
-        $table->decimal('fee', 10, 2);
+        $table->unsignedInteger('duration');
+        $table->decimal('fee', 8, 2);
         $table->enum('difficulty', ['Easy', 'Medium', 'Hard']);
         $table->boolean('is_active')->default(true);
         $table->timestamps();
