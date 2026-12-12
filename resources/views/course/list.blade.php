@@ -1,6 +1,22 @@
+
 <x-layouts.app title="Courses">
-    <h1>Courses</h1>
-    <a href="{{ route('courses.create') }}" class="btn">Create Course</a>
+
+    <h1 class="mb-4">Courses</h1>
+
+    <div class="form-group mb-3">
+        <a href="{{ route('courses.create') }}" class="btn">
+            Create Course
+        </a>
+    </div>
+
+    <div class="form-group mb-3">
+        <label for="course-search">Search Courses</label>
+        <input
+            type="search"
+            id="course-search"
+            placeholder="Search by course name..."
+        >
+    </div>
 
     <div class="form-group">
         <label for="course-search">Search Courses</label>
@@ -14,27 +30,31 @@
     <table>
         <thead>
             <tr>
-                <th>ID</th>
-                <th>Name</th>
+                <th>Course Name</th>
+                <th>Description</th>
                 <th>Duration</th>
                 <th>Fee</th>
                 <th>Difficulty</th>
-                <th>Active</th>
+                <th>Status</th>
                 <th>Actions</th>
             </tr>
         </thead>
         <tbody id="course-results">
+        <tbody>
+
             @forelse($courses as $course)
                 <tr>
-                    <td>{{ $course->id }}</td>
                     <td>{{ $course->name }}</td>
+                    <td>{{ $course->description }}</td>
                     <td>{{ $course->duration }} weeks</td>
                     <td>{{ number_format($course->fee, 2) }}</td>
                     <td>{{ $course->difficulty }}</td>
-                    <td>{{ $course->is_active ? 'Yes' : 'No' }}</td>
+                    <td>{{ $course->is_active ? 'Active' : 'Inactive' }}</td>
                     <td>
                         <a href="{{ route('courses.show', $course) }}">View</a>
+                        |
                         <a href="{{ route('courses.edit', $course) }}">Edit</a>
+                        |
                         <x-delete-form :action="route('courses.destroy', $course)" />
                     </td>
                 </tr>
@@ -47,6 +67,7 @@
     </table>
 
     <script>
+
         const searchInput = document.querySelector('#course-search');
         const courseResults = document.querySelector('#course-results');
 
@@ -142,4 +163,97 @@
                 .replace(/'/g, '&#039;');
         }
     </script>
+=======
+    document.addEventListener('DOMContentLoaded', () => {
+        const input = document.getElementById('course-search');
+        const tbody = document.querySelector('table tbody');
+
+        if (!input || !tbody) return;
+
+        const searchUrl = @json(route('courses.search'));
+        const baseUrl = @json(url('/courses'));
+        const csrfToken = @json(csrf_token());
+
+        let timer = null;
+        let controller = null;
+
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, char => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            })[char]);
+        }
+
+        function renderCourses(courses) {
+            if (courses.length === 0) {
+                tbody.innerHTML =
+                    '<tr><td colspan="7">No courses found.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = courses.map(course => {
+                const id = encodeURIComponent(course.id);
+
+                return `
+                    <tr>
+                        <td>${escapeHTML(course.name)}</td>
+                        <td>${escapeHTML(course.description || 'N/A')}</td>
+                        <td>${escapeHTML(course.duration)} weeks</td>
+                        <td>${Number(course.fee).toFixed(2)}</td>
+                        <td>${escapeHTML(course.difficulty)}</td>
+                        <td>${course.is_active ? 'Active' : 'Inactive'}</td>
+                        <td>
+                            <a href="${baseUrl}/${id}">View</a> |
+                            <a href="${baseUrl}/${id}/edit">Edit</a> |
+                            <form action="${baseUrl}/${id}" method="POST"
+                                  class="inline-form"
+                                  onsubmit="return confirm('Delete this course?')">
+                                <input type="hidden" name="_token" value="${csrfToken}">
+                                <input type="hidden" name="_method" value="DELETE">
+                                <button type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function searchCourses() {
+            if (controller) controller.abort();
+            controller = new AbortController();
+
+            try {
+                const response = await fetch(
+                    `${searchUrl}?search=${encodeURIComponent(input.value)}`,
+                    {
+                        headers: { 'Accept': 'application/json' },
+                        signal: controller.signal
+                    }
+                );
+
+                if (!response.ok) throw new Error('Search failed');
+
+                const courses = await response.json();
+                renderCourses(courses);
+
+            } catch (error) {
+                if (error.name === 'AbortError') return;
+
+                tbody.innerHTML =
+                    '<tr><td colspan="7">Unable to load courses. Please try again.</td></tr>';
+            }
+        }
+
+        input.addEventListener('input', () => {
+            clearTimeout(timer);
+            timer = setTimeout(searchCourses, 300);
+        });
+
+        searchCourses();
+    });
+    </script>
+
 </x-layouts.app>

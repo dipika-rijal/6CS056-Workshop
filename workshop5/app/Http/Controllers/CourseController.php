@@ -20,6 +20,39 @@ class CourseController extends Controller
         return view('course.list', ['courses' => $courses]);
     }
 
+    public function search(Request $request)
+    {
+        $user = $request->user();
+        $search = trim((string) $request->query('search', ''));
+        $page = max((int) $request->query('page', 1), 1);
+        $perPage = 10;
+
+        $query = $user->is_admin() ? Course::with('user') : $user->courses();
+
+        if ($search !== '') {
+            $query->where('name', 'like', '%' . $search . '%');
+        }
+
+        $total = (clone $query)->count();
+        $lastPage = max((int) ceil($total / $perPage), 1);
+
+        if ($page > $lastPage) {
+            $page = $lastPage;
+        }
+
+        $courses = $query
+            ->latest()
+            ->skip(($page - 1) * $perPage)
+            ->take($perPage)
+            ->get();
+
+        return response()->json([
+            'courses' => $courses,
+            'current_page' => $page,
+            'last_page' => $lastPage,
+        ]);
+    }
+
     public function create()
     {
         return view('course.create');

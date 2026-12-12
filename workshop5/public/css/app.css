@@ -54,6 +54,7 @@ td a { margin-right: 10px; font-weight: 500; }
 .form-group { margin-bottom: 18px; }
 .form-group label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; color: #374151; }
 .form-group input[type="text"],
+.form-group input[type="search"],
 .form-group input[type="email"],
 .form-group input[type="password"],
 .form-group input[type="date"],
@@ -88,3 +89,5 @@ td a { margin-right: 10px; font-weight: 500; }
 .navbar form.inline-form { display: inline; }
 .actions-row { margin-top: 22px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
 .alert-error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.pagination-controls { margin-top: 16px; display: flex; align-items: center; gap: 12px; }
