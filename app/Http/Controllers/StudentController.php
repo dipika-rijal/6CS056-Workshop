@@ -10,8 +10,11 @@ class StudentController extends Controller
 {
     public function index()
     {
+        return view('student.list');
+
         $students = Student::latest()->get();
         return view('student.list',compact("students"));
+
     }
 
     public function data(Request $request)
